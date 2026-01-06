@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Post Placement{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h3>Post New Placement</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <h5 class="mb-3">Basic Information</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Placement Title</label>
+                        {{ form.title }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        {{ form.description }}
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4">Job Details</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Responsibilities</label>
+                        {{ form.responsibilities }}
+                        <small class="form-text text-muted">List key responsibilities (one per line)</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Who You Are</label>
+                        {{ form.who_you_are }}
+                        <small class="form-text text-muted">Required qualifications (one per line)</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Nice to Have (Optional)</label>
+                        {{ form.nice_to_have }}
+                        <small class="form-text text-muted">Optional qualifications (one per line)</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Required Skills (comma-separated)</label>
+                        {{ form.required_skills }}
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4">Requirements & Details</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Department</label>
+                            {{ form.department }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Required Level</label>
+                            {{ form.required_level }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Duration</label>
+                            {{ form.duration }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Stipend</label>
+                            {{ form.stipend }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Location</label>
+                            {{ form.location }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                {{ form.is_remote }} Remote Position
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Application Deadline</label>
+                            {{ form.deadline }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Number of Interns Needed</label>
+                            {{ form.quota }}
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Post Placement</button>
+                    <a href="{% url 'companies:dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="number"], input[type="date"], textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+    textarea {
+        min-height: 100px;
+    }
+</style>
+{% endblock %}

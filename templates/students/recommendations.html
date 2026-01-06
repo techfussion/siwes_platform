@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendations{% endblock %}
+
+{% block content %}
+<h2>Recommended Placements for You</h2>
+<p class="text-muted">Based on your location, industry preferences, and skills</p>
+
+{% if recommendations %}
+    <div class="row">
+        {% for placement in recommendations %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ placement.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ placement.company.company_name }}</h6>
+                    <p class="card-text">{{ placement.description|truncatewords:30 }}</p>
+                    <ul class="list-unstyled">
+                        <li><strong>Location:</strong> {{ placement.location }}</li>
+                        <li><strong>Duration:</strong> {{ placement.duration }}</li>
+                        <li><strong>Slots:</strong> {{ placement.slots_remaining }}/{{ placement.quota }} available</li>
+                    </ul>
+                    <a href="{% url 'companies:placement_detail' placement.id %}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    <a href="{% url 'students:apply_placement' placement.id %}" class="btn btn-sm btn-primary">Apply</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No recommendations available yet. Complete your profile to get better recommendations!
+        <a href="{% url 'students:profile' %}" class="alert-link">Update Profile</a>
+    </div>
+{% endif %}
+{% endblock %}

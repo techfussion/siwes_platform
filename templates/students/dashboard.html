@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2>My Applications</h2>
+
+{% if applications %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Placement</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                    <th>Company Contact</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td><a href="{% url 'companies:placement_detail' app.placement.id %}">{{ app.placement.title }}</a></td>
+                    <td><a href="{% url 'companies:company_detail' app.placement.company.id %}">{{ app.placement.company.company_name }}</a></td>
+                    <td>{{ app.placement.location }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if app.status == 'applied' %}bg-secondary
+                            {% elif app.status == 'shortlisted' %}bg-info
+                            {% elif app.status == 'accepted' %}bg-success
+                            {% elif app.status == 'rejected' %}bg-danger
+                            {% endif %}">
+                            {{ app.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                    <td>
+                        {% if app.status == 'accepted' or app.status == 'shortlisted' %}
+                            {{ app.placement.company.contact_email }}
+                        {% else %}
+                            <span class="text-muted">Available after shortlisting</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        You haven't applied to any placements yet. 
+        <a href="{% url 'students:browse_placements' %}" class="alert-link">Browse available placements</a>
+    </div>
+{% endif %}
+{% endblock %}

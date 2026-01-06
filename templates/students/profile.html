@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Student{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5>Profile Completion</h5>
+                <div class="progress" style="height: 25px;">
+                    <div class="progress-bar" role="progressbar" style="width: {{ completion }}%;" 
+                         aria-valuenow="{{ completion }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ completion }}%
+                    </div>
+                </div>
+                <p class="mt-2 text-muted small">Complete your profile to stand out!</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header">
+                <h3>Student Profile</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <h5 class="mb-3">Academic Information</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Institution</label>
+                            {{ form.institution }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Department</label>
+                            {{ form.department }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Level</label>
+                            {{ form.level }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">CGPA</label>
+                            {{ form.cgpa }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4">Skills & Experience</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Skills (comma-separated)</label>
+                        {{ form.skills }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Bio</label>
+                        {{ form.bio }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Resume/CV</label>
+                        {{ form.resume }}
+                        {% if profile.resume %}
+                            <p class="small text-muted">Current: <a href="{{ profile.resume.url }}" target="_blank">View Resume</a></p>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Portfolio Links (one per line)</label>
+                        {{ form.portfolio_links }}
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4">Preferences</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Location</label>
+                        {{ form.location }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Industries</label>
+                        {{ form.preferred_industries }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Locations (comma-separated)</label>
+                        {{ form.preferred_locations }}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Expected Duration</label>
+                            {{ form.expected_duration }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Preferred Start Date</label>
+                            {{ form.preferred_start_date }}
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="number"], input[type="date"], input[type="file"],
+    select, textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+    textarea {
+        min-height: 80px;
+    }
+</style>
+{% endblock %}

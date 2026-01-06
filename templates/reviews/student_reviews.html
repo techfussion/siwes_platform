@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Reviews for {{ student.username }}{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h2>{{ student.username }}'s Reviews</h2>
+        {% if avg_rating %}
+            <h4>Average Rating: <span class="badge bg-primary">{{ avg_rating|floatformat:0 }}%</span></h4>
+        {% endif %}
+    </div>
+</div>
+
+{% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0">{{ review.company.company_name }}</h5>
+                <small class="text-muted">{{ review.placement.title }}</small>
+            </div>
+            <span class="badge bg-primary">{{ review.rating }}%</span>
+        </div>
+        <div class="card-body">
+            {% if review.performance_comment %}
+                <h6>Performance</h6>
+                <p>{{ review.performance_comment }}</p>
+            {% endif %}
+            
+            {% if review.technical_skills_comment %}
+                <h6>Technical Skills</h6>
+                <p>{{ review.technical_skills_comment }}</p>
+            {% endif %}
+            
+            {% if review.soft_skills_comment %}
+                <h6>Soft Skills</h6>
+                <p>{{ review.soft_skills_comment }}</p>
+            {% endif %}
+            
+            <small class="text-muted">Reviewed on {{ review.created_at|date:"M d, Y" }}</small>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">This student has no reviews yet.</div>
+{% endif %}
+{% endblock %}

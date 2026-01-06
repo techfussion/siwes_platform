@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Review{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Edit Review for {{ review.student.username }}</h3>
+                <p class="mb-0 text-muted">{{ review.placement.title }}</p>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Note:</strong> This review can be edited until {{ review.created_at|date:"M d, Y" }} (7 days from creation).
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Overall Rating (0-100)</label>
+                        {{ form.rating }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Performance Comment</label>
+                        {{ form.performance_comment }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Technical Skills Comment</label>
+                        {{ form.technical_skills_comment }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Soft Skills Comment</label>
+                        {{ form.soft_skills_comment }}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Update Review</button>
+                    <a href="{% url 'companies:dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type="number"], textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+    textarea {
+        min-height: 80px;
+    }
+</style>
+{% endblock %}

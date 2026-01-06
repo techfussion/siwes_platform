@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for Placement{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Apply for {{ placement.title }}</h3>
+                <p class="mb-0 text-muted">{{ placement.company.company_name }}</p>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h5>Placement Details</h5>
+                    <p><strong>Location:</strong> {{ placement.location }}</p>
+                    <p><strong>Duration:</strong> {{ placement.duration }}</p>
+                    <p><strong>Required Skills:</strong> {{ placement.required_skills }}</p>
+                    <p><strong>Deadline:</strong> {{ placement.deadline|date:"M d, Y" }}</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Cover Letter (Optional)</label>
+                        {{ form.cover_letter }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                    <a href="{% url 'students:browse_placements' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+</style>
+{% endblock %}

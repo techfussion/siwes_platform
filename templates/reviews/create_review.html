@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Write Review{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Write Review for {{ application.student.username }}</h3>
+                <p class="mb-0 text-muted">{{ application.placement.title }}</p>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Overall Rating (0-100)</label>
+                        {{ form.rating }}
+                        <small class="form-text text-muted">Enter a percentage rating from 0 to 100</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Performance Comment</label>
+                        {{ form.performance_comment }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Technical Skills Comment</label>
+                        {{ form.technical_skills_comment }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Soft Skills Comment</label>
+                        {{ form.soft_skills_comment }}
+                    </div>
+                    
+                    <p class="text-muted small">Note: Reviews can only be edited within 7 days of creation.</p>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                    <a href="{% url 'companies:placement_applications' application.placement.id %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type="number"], textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+    textarea {
+        min-height: 80px;
+    }
+</style>
+{% endblock %}

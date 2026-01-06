@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Placements{% endblock %}
+
+{% block content %}
+<h2>Available Placements</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Search title or description" 
+                       value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="location" class="form-control" placeholder="Location" 
+                       value="{{ request.GET.location }}">
+            </div>
+            <div class="col-md-3">
+                <select name="industry" class="form-control">
+                    <option value="">All Industries</option>
+                    {% for ind in industries %}
+                        <option value="{{ ind.id }}" {% if request.GET.industry == ind.id|stringformat:"s" %}selected{% endif %}>
+                            {{ ind.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if placements %}
+    <div class="row">
+        {% for placement in placements %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ placement.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ placement.company.company_name }}</h6>
+                    <p class="card-text">{{ placement.description|truncatewords:30 }}</p>
+                    <ul class="list-unstyled">
+                        <li><strong>Location:</strong> {{ placement.location }} 
+                            {% if placement.is_remote %}<span class="badge bg-info">Remote</span>{% endif %}
+                        </li>
+                        <li><strong>Duration:</strong> {{ placement.duration }}</li>
+                        <li><strong>Deadline:</strong> {{ placement.deadline|date:"M d, Y" }}</li>
+                        <li><strong>Slots:</strong> {{ placement.slots_remaining }}/{{ placement.quota }} available
+                            {% if placement.is_quota_filled %}
+                                <span class="badge bg-danger">Filled</span>
+                            {% else %}
+                                <span class="badge bg-success">Open</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                    <a href="{% url 'companies:placement_detail' placement.id %}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    {% if not placement.is_quota_filled %}
+                        <a href="{% url 'students:apply_placement' placement.id %}" class="btn btn-sm btn-primary">Apply Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">No placements found matching your criteria.</div>
+{% endif %}
+{% endblock %}
