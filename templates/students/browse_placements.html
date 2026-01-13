@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Browse Placements{% endblock %}
 
@@ -36,30 +37,52 @@
 {% if placements %}
     <div class="row">
         {% for placement in placements %}
-        <div class="col-md-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">{{ placement.title }}</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">{{ placement.company.company_name }}</h6>
-                    <p class="card-text">{{ placement.description|truncatewords:30 }}</p>
-                    <ul class="list-unstyled">
-                        <li><strong>Location:</strong> {{ placement.location }} 
-                            {% if placement.is_remote %}<span class="badge bg-info">Remote</span>{% endif %}
-                        </li>
-                        <li><strong>Duration:</strong> {{ placement.duration }}</li>
-                        <li><strong>Deadline:</strong> {{ placement.deadline|date:"M d, Y" }}</li>
-                        <li><strong>Slots:</strong> {{ placement.slots_remaining }}/{{ placement.quota }} available
-                            {% if placement.is_quota_filled %}
-                                <span class="badge bg-danger">Filled</span>
+        <div class="col-12 mb-3">
+            <div class="card border py-3 px-4">
+                <div class="card-body d-flex align-items-center justify-content-between p-0">
+                    
+                    <div class="d-flex">
+                        <div class="me-4" style="width: 100px; height: 100px;">
+                            {% if placement.company.company_logo %}
+                                <img src="{{ placement.company.company_logo.url }}" alt="{{ placement.company.company_name }}" class="img-fluid rounded shadow-sm" style="width: 100%; height: 100%; object-fit: contain;">
                             {% else %}
-                                <span class="badge bg-success">Open</span>
+                                <img src="{% static 'images/default-logo.jpg' %}" alt="Default" class="img-fluid" style="width: 100%; height: 100%; object-fit: contain;">
                             {% endif %}
-                        </li>
-                    </ul>
-                    <a href="{% url 'companies:placement_detail' placement.id %}" class="btn btn-sm btn-outline-primary">View Details</a>
-                    {% if not placement.is_quota_filled %}
-                        <a href="{% url 'students:apply_placement' placement.id %}" class="btn btn-sm btn-primary">Apply Now</a>
-                    {% endif %}
+                        </div>
+
+                        <div>
+                            <h5 class="fw-normal mb-1">{{ placement.title }}</h5>
+                            <p class="text-muted mb-2 small">{{ placement.company.company_name }} • {{ placement.location }}</p>
+                            <p class="card-text">{{ placement.description|truncatewords:30 }}</p>
+                            
+                            <div class="d-flex gap-2 mt-4">
+                                <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 border border-success-subtle">
+                                    {% if placement.is_remote %}Remote{% else %}On-site{% endif %}
+                                </span>
+                                <span class="badge rounded-pill bg-warning-subtle text-warning px-3 py-2 border border-warning-subtle">
+                                    {{ placement.duration }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-end" style="min-width: 200px;">
+                        <a href="{% url 'companies:placement_detail' placement.id %}" class="btn btn-sm btn-outline-primary">View Details</a>
+                        {% if not placement.is_quota_filled %}
+                            <a href="{% url 'students:apply_placement' placement.id %}" class="btn btn-sm btn-primary px-3">Apply Now</a>
+                        {% else %}
+                            <button class="btn btn-secondary px-5 py-2 fw-bold mb-3 disabled">Filled</button>
+                        {% endif %}
+
+                        <div class="progress mb-1 mt-4" style="height: 8px; background-color: #e5e7eb; border-radius: 4px;">
+                            {% widthratio placement.filled_count placement.quota 100 as percentage %}
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ percentage }}%; border-radius: 4px;"></div>
+                        </div>
+                        <small class="text-muted">
+                            <strong class="">{{ placement.filled_count }} applied</strong> of {{ placement.quota }} capacity
+                        </small>
+                    </div>
+
                 </div>
             </div>
         </div>

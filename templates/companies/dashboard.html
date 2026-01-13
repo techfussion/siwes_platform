@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>{{ profile.company_name }} - Dashboard</h2>
+    <h2>{{ profile.company_name }} - Placements</h2>
     <a href="{% url 'companies:create_placement' %}" class="btn btn-success">Post New Placement</a>
 </div>
 
@@ -13,7 +13,7 @@
         {% for stat in placement_stats %}
         <div class="col-md-6 mb-4">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header d-flex justify-content-between align-items-center bg-white">
                     <h5 class="mb-0">{{ stat.placement.title }}</h5>
                     <span class="badge {% if stat.placement.is_active %}bg-success{% else %}bg-secondary{% endif %}">
                         {% if stat.placement.is_active %}Active{% else %}Closed{% endif %}

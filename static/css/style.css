@@ -1,12 +1,9 @@
-/* Custom styles for SIWES Platform */
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .navbar-brand {
     font-weight: bold;
-    font-style: italic;
     font-size: 1.5rem;
 }
 
